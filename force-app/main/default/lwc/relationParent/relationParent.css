@@ -1,0 +1,28 @@
+.section {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    background: #f9f9f9;
+}
+h2 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #2a4b8d;
+}
+input {
+    margin-right: 0.5rem;
+    padding: 0.4rem;
+}
+button {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: #0070d2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover {
+    background: #005fb2;
+}

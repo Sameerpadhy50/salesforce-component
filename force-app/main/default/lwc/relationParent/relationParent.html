@@ -1,0 +1,38 @@
+<template>
+    <h1>This is Parent Component</h1>
+    <p>{displayData}</p>
+
+    <button onclick={handleChild}>Click here to call child</button>
+    <c-relation-child onmyevent={parentFunction}></c-relation-child>
+
+    <div class="section">
+        <button onclick={handleAccountData}>Get Account Info (Fixed Id)</button>
+    </div>
+
+    <div class="section">
+        <h2>Create Account</h2>
+        <input type="text" onchange={handleAccountCreate} placeholder="Enter Account Name">
+        <button onclick={handleCreteAccount}>Create Account</button>
+    </div>
+
+    <div class="section">
+        <h2>Update Account</h2>
+        <input type="text" onchange={handleUpdateChange} placeholder="Enter Account Id">
+        <input type="text" onchange={handleAccountCreate} placeholder="Enter New Account Name">
+        <button onclick={handleUpdateAccount}>Update Account</button>
+    </div>
+
+    <div class="section">
+        <h2>Delete Account</h2>
+        <input type="text" onchange={handleDeleteChange} placeholder="Enter Account Id">
+        <button onclick={handleDeleteAccount}>Delete Account</button>
+    </div>
+
+    <div class="section">
+        <h2>Description</h2>
+        <p>{label.DESCRIPTION}</p></p>
+
+    </div>
+
+    
+</template>

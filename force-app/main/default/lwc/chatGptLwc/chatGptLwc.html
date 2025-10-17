@@ -1,0 +1,25 @@
+<template>
+    <lightning-card title="ChatGPT Assistant">
+        <div class="slds-p-around_medium">
+            <lightning-textarea 
+                label="Ask me anything" 
+                value={userInput} 
+                onchange={handleInputChange}>
+            </lightning-textarea>
+            
+            <lightning-button 
+                label="Send" 
+                variant="brand" 
+                class="slds-m-top_small"
+                onclick={handleSend}>
+            </lightning-button>
+            
+            <template if:true={gptResponse}>
+                <div class="slds-box slds-m-top_small">
+                    <strong>GPT Response:</strong>
+                    <p>{gptResponse}</p>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

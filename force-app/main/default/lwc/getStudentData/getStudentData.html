@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Records Table">
+        <lightning-datatable key-field="id" data={records} columns={columns} onrowaction={handleRowAction}>
+        </lightning-datatable>
+    </lightning-card>
+
+    <div>
+        <lightning-button label="Add New Record" variant="brand" onclick={openModal}></lightning-button>
+        <div>
+
+            <template if:true={isModalOpen}>
+                <c-create-modal onclosemodal={closeModal} onsave={handleSave}></c-create-modal>
+            </template>
+        </div>
+    </div>
+
+      <div>
+             <template if:true={isUpdateModal}>
+                <c-update-modal oncloseupdatemodal={closeUpdateModal} onsave={handleUpdateSave} updatedata={updateSingleValue}></c-update-modal>
+            </template>
+        </div>
+</template>

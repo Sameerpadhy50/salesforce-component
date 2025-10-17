@@ -1,0 +1,43 @@
+<template>
+    <section role="dialog" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Header -->
+            <header class="slds-modal__header">
+                <h2 class="slds-modal__title">My Modal Title</h2>
+            </header>
+
+            <!-- Body -->
+            <div class="slds-modal__content slds-p-around_medium">
+                <lightning-card title="Add your new Record">
+                    <template for:each={modal_input_field} for:item="item">
+                        <div key={item.name}>
+                            <lightning-input if:true={item.isInput} name={item.name} label={item.label}
+                                onchange={handleInputChange}></lightning-input>
+            
+            
+                            <lightning-combobox if:true={item.isCombobox} name={item.name} label={item.label} options={item.options}
+                                onchange={handleInputChange}></lightning-combobox>
+            
+                            <template if:true={item.isError}>
+                                <div class="slds-text-color_error slds-m-top_xx-small">
+                                    {item.errorText}
+                                </div>
+                            </template>
+                        </div>
+            
+            
+                    </template>
+                </lightning-card>
+            </div>
+
+            <!-- Footer -->
+            <footer class="slds-modal__footer">
+                <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Backdrop -->
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

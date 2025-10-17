@@ -1,0 +1,38 @@
+<template>
+    <section role="dialog" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Header -->
+            <header class="slds-modal__header">
+                <h2 class="slds-modal__title">Update Data</h2>
+            </header>
+
+            <!-- Body -->
+            <div class="slds-modal__content slds-p-around_medium">
+                <lightning-card title="Add your new Record">
+                    
+                            <lightning-input name="Name" label="Enter Name" value={updatedata.Name}
+                                onchange={handleInputChange}></lightning-input>
+
+                                <lightning-input name="Email__c" label="Enter Email ID" value={updatedata.Email__c}
+                                onchange={handleInputChange}></lightning-input>
+
+                                <lightning-input name="Phone__c" label="Enter Phone Number" value={updatedata.Phone__c}
+                                onchange={handleInputChange}></lightning-input>
+
+                                <lightning-input name="CourseName" label="Enter Course Name" value={updatedata.CourseName}
+                                onchange={handleInputChange}></lightning-input>
+                        
+                </lightning-card>
+            </div>
+
+            <!-- Footer -->
+            <footer class="slds-modal__footer">
+                <lightning-button variant="neutral" label="Cancel" onclick={closeModal}></lightning-button>
+                <lightning-button variant="brand" label="Save" onclick={handleSave}></lightning-button>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Backdrop -->
+    <div class="slds-backdrop slds-backdrops"></div>
+</template>

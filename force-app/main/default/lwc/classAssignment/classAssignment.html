@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="Student Registration form">
+
+        <div>
+            <input type="text" placeholder="Enter your Name " name="Name" onchange={handleChange} >
+            <template if:true={isError}>
+                <div style="color: red;">{errorField}</div>
+            </template>
+            <br>
+            <input type="text" placeholder="Enter your age " name="Age__c" onchange={handleChange} >
+            <br>
+            <input type="text" placeholder="Enter your email " name="Email__c" onchange={handleChange}>
+            <br>
+            <button onclick={handleSubmit}>Submit</button>
+        </div>
+    </lightning-card>
+    
+</template>
